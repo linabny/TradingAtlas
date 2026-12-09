@@ -14,7 +14,7 @@ from Mistral to Gemini, bug fixes and documentation updates.
 
 ## Main development prompt
 
-The original brief names the initial provider, Mistral. The application now uses Google Gemini.
+The original brief uses the project and provider names from that period. TradingAtlas now uses Google Gemini.
 
 ````text
 Tu travailles dans mon dépôt existant **ESSEC_Trading**, une application Streamlit de gestion de portefeuilles d’actions. Fais évoluer cette application pour mon projet de groupe ESSEC « Advanced AI Algorithms ».
@@ -145,7 +145,7 @@ Le téléchargement de données doit être séparé du lancement de l’applicat
 ## 6. Documentation pour le rendu ESSEC
 
 Mets à jour le README avec :
-- présentation de Portfolio Copilot et valeur pour l’utilisateur ;
+- présentation de TradingAtlas et valeur pour l’utilisateur ;
 - distinction entre l’application préexistante et les ajouts du projet ;
 - installation et commande de lancement ;
 - configuration Mistral ;

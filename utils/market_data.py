@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env", encoding="utf-8-sig")
 
-DEMO_SOURCE = "ESSEC Trading synthetic demo dataset"
+DEMO_SOURCE = "TradingAtlas synthetic demo dataset"
 LIVE_SOURCE = "Yahoo Finance via yfinance"
 DEMO_WEIGHTS = {"DEMO-TECH": 0.45, "DEMO-CARE": 0.25, "DEMO-GRID": 0.20, "DEMO-BANK": 0.10}
 DEMO_ASSETS = {
