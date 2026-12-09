@@ -7,7 +7,7 @@ st.set_page_config(page_title="TradingAtlas", page_icon="💹", layout="wide")
 apply_styles()
 st.title("TradingAtlas")
 st.markdown("Build a stock portfolio, compare allocations on a shared history, and ask Gemini to explain the results.")
-st.caption("ESSEC · Advanced AI Algorithms")
+st.caption("ESSEC · Advanced AI Algorithms · Arnaud Aubry · Yanis Asma · Lina Benyamina · Jean Mizrahi")
 
 if st.button("Load demo portfolio", type="primary"):
     load_demo()
