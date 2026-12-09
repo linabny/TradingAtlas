@@ -78,4 +78,3 @@ The demo reads the CSV locally. Analysis, comparisons and both forecast pages ru
 
 - [AI usage log and original prompt](docs/ai_usage.md)
 - [Course connections and AI Canvas](docs/course_connections.md)
-- [Five-minute video script](docs/demo_script.md)
