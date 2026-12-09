@@ -6,6 +6,12 @@ TradingAtlas is an ESSEC Advanced AI Algorithms project built on an existing Str
 
 The original application already provided stock screening, a watchlist, portfolio charts, random allocation simulations, and Prophet forecasts. This project adds a shared portfolio and data workflow, consistent buy-and-hold calculations, reproducible allocation comparisons, exchange-session forecasts, a synthetic demo, and a Gemini assistant that receives the calculated context.
 
+## Live demo
+
+[Launch TradingAtlas](https://linabny-tradingatlas-home-cjua6b.streamlit.app/)
+
+Click **Load demo portfolio** to explore the application with synthetic data.
+
 ## Install and run
 
 Use Python 3.12. Run these commands from the repository root in PowerShell.
