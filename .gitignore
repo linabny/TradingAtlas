@@ -15,5 +15,12 @@ __pycache__/
 Thumbs.db
 
 # Project specific
-.streamlit/
+.streamlit/*
+!.streamlit/config.toml
+!.streamlit/secrets.toml.example
+secrets.toml
 
+.env
+.env.*
+!.env.example
+Data/local/

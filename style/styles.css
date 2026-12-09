@@ -188,3 +188,34 @@ div.block-container {
 
 /* AOS (Animations) */
 @import url('https://unpkg.com/aos@2.3.4/dist/aos.css');
+
+[class*="st-key-home_card_"] {
+    border-top: 4px solid var(--card-accent, #4054b2);
+    background-color: color-mix(in srgb, var(--card-accent, #4054b2) 7%, transparent);
+    min-height: 7rem;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+[class*="st-key-home_card_"]:hover,
+[class*="st-key-home_card_"]:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgb(15 23 42 / 14%);
+}
+
+.st-key-home_card_stocks { --card-accent: #147d66; }
+.st-key-home_card_portfolio { --card-accent: #3158b6; }
+.st-key-home_card_compare { --card-accent: #783eac; }
+.st-key-home_card_stock_forecast { --card-accent: #a45c17; }
+.st-key-home_card_portfolio_forecast { --card-accent: #14758b; }
+.st-key-home_card_copilot { --card-accent: #a23d71; }
+
+@media (prefers-reduced-motion: reduce) {
+    [class*="st-key-home_card_"] {
+        transition: none;
+    }
+
+    [class*="st-key-home_card_"]:hover,
+    [class*="st-key-home_card_"]:focus-within {
+        transform: none;
+    }
+}

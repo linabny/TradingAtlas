@@ -1,79 +1,38 @@
 import streamlit as st
 
-# Streamlit code was created with the help of https://docs.streamlit.io/ documentation
+from utils.portfolio_state import active_portfolio, load_demo
+from utils.styles_utils import apply_styles
 
-st.set_page_config(
-    page_title="ESSEC Trading",
-    page_icon="💹",
-    layout="wide",
-    initial_sidebar_state="expanded"
+st.set_page_config(page_title="Portfolio Copilot", page_icon="💹", layout="wide")
+apply_styles()
+st.title("Portfolio Copilot")
+st.markdown("Build a stock portfolio, compare allocations on a shared history, and ask Gemini to explain the results.")
+st.caption("ESSEC Trading · Advanced AI Algorithms")
+
+if st.button("Load demo portfolio", type="primary"):
+    load_demo()
+    st.switch_page("pages/3_Portfolio_Visualizer.py")
+
+portfolio = active_portfolio()
+if portfolio:
+    st.caption(f'{len(portfolio["weights"])} selected stocks · {portfolio["source"]}')
+
+cards = (
+    ("stocks", "pages/2_Stock_Picking.py", "Select stocks", "\U0001f4c8", "Browse indices and build a watchlist."),
+    ("portfolio", "pages/3_Portfolio_Visualizer.py", "Build and analyse", "\U0001f4ca",
+     "Set your weights and review the portfolio's history."),
+    ("compare", "pages/4_Portfolio_Optimizer.py", "Compare allocations", "\u2699\ufe0f",
+     "Compare your allocation with simulated alternatives."),
+    ("stock_forecast", "pages/5_Stock_Forecast.py", "Stock forecast", "\U0001f4b0",
+     "Explore a Prophet price forecast and its model interval."),
+    ("portfolio_forecast", "pages/6_Portfolio_Forecast.py", "Portfolio forecast", "\U0001f4bc",
+     "Explore the projected value of your allocation."),
+    ("copilot", "pages/7_Ask_Copilot.py", "Ask Copilot", "\u2728",
+     "Ask Gemini to explain the portfolio's figures."),
 )
 
-def load_css_file(css_file_path):
-    with open(css_file_path, "r", encoding="utf-8") as f:
-        css_content = f.read()
-    return css_content
-
-css_content = load_css_file("style/styles.css")
-
-st.markdown(f"<style>{css_content}</style>", unsafe_allow_html=True)
-
-# Library for "hover" animation of buttons
-st.markdown("""
-<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script>
-  AOS.init({
-    duration: 1200,
-  });
-</script>
-""", unsafe_allow_html=True)
-
-st.markdown('''
-        <h1 class="title">
-            <span class="trading">ESSEC Trading</span>
-        </h1>
-    ''', unsafe_allow_html=True)
-st.markdown('<h2 class="subtitle">A new way of investing</h2>', unsafe_allow_html=True)
-
-st.markdown('<div class="section" data-aos="fade-up">', unsafe_allow_html=True)
-
-intro = "Welcome to ESSEC Trading.\n\nTransform your financial strategies into success with our intuitive, high-performance platform.\nLeverage professional-grade modules—Stock Picking, Portfolio Optimizer, and Stock/Portfolio Forecast—to analyze, simulate, and refine your investments using real-time Yahoo Finance data."
-
-
-justified_intro = f"""
-    <div style='text-align: justify; text-justify: inter-word;'>
-        {intro}
-    </div>
-    """
-st.markdown(justified_intro, unsafe_allow_html=True)
-
-st.markdown('</div>', unsafe_allow_html=True)
-
-st.markdown('<div class="section" data-aos="fade-up">', unsafe_allow_html=True)
-st.markdown('<h2>Services</h2>', unsafe_allow_html=True)
-services = [
-        {"name": "Stock Picking", "description": "The solution for building a tailor-made portfolio, with reliable data for informed decisions.", "icon": "📈"},
-        {"name": "Portfolio Visualizer", "description": "Analyze your portfolio with clear visual tools and powerful insights to maximize your performance.", "icon": "📊"},
-        {"name": "Portfolio Optimizer", "description": "Optimize your portfolio through the efficient frontier, to maximize your returns and reduce your risks.", "icon": "⚙️"},
-        {"name": "Stock Forecast", "description": "Our innovation space, anticipate stock prices with advanced forecasts to optimize your investment decisions.", "icon": "💰"},
-        {"name": "Portfolio Forecast", "description": "Our innovation space, anticipate stock prices with advanced forecasts to optimize your investment decisions.", "icon": "💼"}
-    ]
-
-num_services = len(services)
-for i in range(0, num_services, 2):
-    st.markdown('<div style="margin-bottom: 1px;">', unsafe_allow_html=True)
-    cols = st.columns(2)
-    for j in range(2):
-        if i + j < num_services:
-            service = services[i + j]
-            with cols[j]:
-                st.markdown(f"""
-                    <div class='service-box'>
-                        <div class='service-icon'>{service['icon']}</div>
-                        <h3>{service['name']}</h3>
-                        <p>{service['description']}</p>
-                    </div>
-                    """, unsafe_allow_html=True)
-    st.markdown('</div>', unsafe_allow_html=True)  
-st.markdown('</div>', unsafe_allow_html=True)  
+for row_start in (0, 3):
+    for column, (key, page, label, icon, description) in zip(st.columns(3), cards[row_start:row_start + 3]):
+        with column, st.container(border=True, key=f"home_card_{key}"):
+            st.page_link(page, label=label, icon=icon, width="stretch")
+            st.caption(description)

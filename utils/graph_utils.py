@@ -19,7 +19,7 @@ def plot_performance(portfolio_cumulative):
     fig.update_layout(
         title='',
         xaxis_title='Date',
-        yaxis_title='Cumulative Value',
+        yaxis_title='Portfolio value (USD)',
         template='plotly_white',
         height=550,
         margin=dict(l=50, r=50, t=30, b=50),
@@ -50,7 +50,7 @@ def plot_performance(portfolio_cumulative):
         paper_bgcolor='rgba(255, 255, 255, 1)',
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 def plot_pie(portfolio_df_sorted, col):
     colors = px.colors.sequential.Plasma
@@ -84,4 +84,4 @@ def plot_pie(portfolio_df_sorted, col):
         transition=dict(duration=500)
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
