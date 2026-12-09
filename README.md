@@ -1,8 +1,8 @@
-# TradingAtlas
+# Portfolio Copilot
 
-TradingAtlas is an ESSEC Advanced AI Algorithms project for stock portfolio analysis. It helps users see where their capital is concentrated, compare alternative allocations on a common history, and ask Google Gemini to explain the figures calculated by the app.
+Portfolio Copilot is an ESSEC Advanced AI Algorithms project built on ESSEC Trading. It helps users see where their capital is concentrated, compare alternative allocations on a common history, and ask Google Gemini to explain the figures calculated by the app.
 
-The original application already provided stock screening, a watchlist, portfolio charts, random allocation simulations, and Prophet forecasts. This project adds a shared portfolio and data workflow, consistent buy-and-hold calculations, reproducible allocation comparisons, exchange-session forecasts, a synthetic demo, and a Gemini assistant that receives the calculated context.
+ESSEC Trading already provided stock screening, a watchlist, portfolio charts, random allocation simulations, and Prophet forecasts. This project adds a shared portfolio and data workflow, consistent buy-and-hold calculations, reproducible allocation comparisons, exchange-session forecasts, a synthetic demo, and a Gemini assistant that receives the calculated context.
 
 ## Install and run
 
@@ -76,3 +76,4 @@ The demo reads the CSV locally. Analysis, comparisons and both forecast pages ru
 
 - [AI usage log and original prompt](docs/ai_usage.md)
 - [Course connections and AI Canvas](docs/course_connections.md)
+- [Five-minute video script](docs/demo_script.md)

@@ -3,11 +3,11 @@ import streamlit as st
 from utils.portfolio_state import active_portfolio, load_demo
 from utils.styles_utils import apply_styles
 
-st.set_page_config(page_title="TradingAtlas", page_icon="💹", layout="wide")
+st.set_page_config(page_title="Portfolio Copilot", page_icon="💹", layout="wide")
 apply_styles()
-st.title("TradingAtlas")
+st.title("Portfolio Copilot")
 st.markdown("Build a stock portfolio, compare allocations on a shared history, and ask Gemini to explain the results.")
-st.caption("ESSEC · Advanced AI Algorithms")
+st.caption("ESSEC Trading · Advanced AI Algorithms")
 
 if st.button("Load demo portfolio", type="primary"):
     load_demo()

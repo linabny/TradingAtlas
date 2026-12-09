@@ -1,6 +1,6 @@
 # AI usage declaration
 
-TradingAtlas extends an existing Streamlit portfolio application.
+This project extends an existing Streamlit portfolio application.
 
 - ChatGPT helped structure the project and prepare development instructions.
 - Codex assisted with portfolio calculations, interface improvements,
@@ -17,7 +17,7 @@ from Mistral to Gemini, bug fixes and documentation updates.
 The original brief names the initial provider, Mistral. The application now uses Google Gemini.
 
 ````text
-Tu travailles dans mon dépôt existant **ESSEC_Trading** (ancien nom du projet), une application Streamlit de gestion de portefeuilles d’actions. Fais évoluer cette application pour mon projet de groupe ESSEC « Advanced AI Algorithms ».
+Tu travailles dans mon dépôt existant **ESSEC_Trading**, une application Streamlit de gestion de portefeuilles d’actions. Fais évoluer cette application pour mon projet de groupe ESSEC « Advanced AI Algorithms ».
 
 **Commence par lire le code et les éventuelles instructions `AGENTS.md`, puis implémente les modifications. Ne t’arrête pas à un plan.**
 

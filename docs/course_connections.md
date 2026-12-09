@@ -2,7 +2,7 @@
 
 ## Business value
 
-Investors can see allocations, risk indicators and forecasts in separate tools, but still have to connect the figures to their own questions. TradingAtlas gives a user one place to compare their starting weights with two sample-based alternatives and understand the trade-offs. The assistant can explain why a larger capital weight increases concentration while portfolio volatility depends on the historical price paths of all holdings.
+Investors can see allocations, risk indicators and forecasts in separate tools, but still have to connect the figures to their own questions. Portfolio Copilot gives a user one place to compare their starting weights with two sample-based alternatives and understand the trade-offs. The assistant can explain why a larger capital weight increases concentration while portfolio volatility depends on the historical price paths of all holdings.
 
 ## AI Canvas
 
