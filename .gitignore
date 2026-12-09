@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
+docs/demo_script.md
 
 # IDE
 .vscode/

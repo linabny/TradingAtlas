@@ -1,36 +1,22 @@
-# AI usage log
+# AI usage declaration
 
-| Tool | Use in this project |
-| --- | --- |
-| Codex | Inspected the repository, refactored portfolio calculations and the Streamlit workflow, integrated Prophet and migrated the assistant from Mistral to Gemini, generated the synthetic prices for the fictional demo companies, added checks and drafted the submission documentation. |
-| Web search | Consulted the official Mistral SDK and quickstart, FRED series information, the yfinance data-use notice, exchange calendar documentation, Gemini API model pricing and SDK guidance, and Streamlit Community Cloud deployment and secrets documentation. |
-| Mistral | Earlier provider for the assistant. The current version uses Gemini. No prerecorded provider answers were included. |
-| Gemini | Codex integrated Google's official Python SDK to explain Python-calculated context after user submission. Migration tests used simulated HTTP responses with the official SDK. Those tests ran before a Gemini key was configured. |
-| Prophet | Fits time-series forecasts from local or live historical inputs. The offline demo generates forecasts when requested. |
+This project extends an existing Streamlit portfolio application.
 
-The original repository attributed assistance from ChatGPT to its historical performance charts and efficient-frontier code. This log covers the work completed in this Codex session and does not infer other project history.
+- ChatGPT helped structure the project and prepare development instructions.
+- Codex assisted with portfolio calculations, interface improvements,
+  synthetic demonstration data, Gemini integration, testing and documentation.
+- Gemini generates explanations from portfolio information calculated by Python.
+- Prophet generates the statistical forecasts.
 
-## Verification before the Gemini migration
+The main development prompt is reproduced below. It is a selected prompt,
+not a complete conversation log. Follow-up prompts addressed migration
+from Mistral to Gemini, bug fixes and documentation updates.
 
-Nine automated tests passed with Python 3.12. They cover the portfolio calculations, trading dates, the offline Streamlit flow, both Prophet forecasts and a simulated Mistral success and timeout. The local Streamlit health endpoint returned HTTP 200. A live Yahoo Finance check loaded AAPL and AIR.PA and converted AIR.PA from EUR to USD. No Mistral or FRED credentials were configured.
-
-## Gemini migration verification
-
-The tests use two Streamlit sessions with different portfolios and a simulated Gemini API. They check that the application runs without a key, that plain reruns send no request, that a quota error gets a single attempt, and that saving a portfolio clears the previous conversation. They also cover the request context, a timeout and Streamlit secrets.
-
-## Additional instruction from the user
-
-> les seuls commentaires que tu rajouteras seront seuleemtn des phrases simples sur l'utilisation c'est tout, pas de commentaires faitss pour moi, si tu en as fais les dans le chat
-
-## Original prompt
+## Main development prompt
 
 The original brief names the initial provider, Mistral. The application now uses Google Gemini.
 
 ````text
-Ouvre le dossier **ESSEC_Trading** dans VS Code, puis colle ce prompt dans Codex :
-
----
-
 Tu travailles dans mon dépôt existant **ESSEC_Trading**, une application Streamlit de gestion de portefeuilles d’actions. Fais évoluer cette application pour mon projet de groupe ESSEC « Advanced AI Algorithms ».
 
 **Commence par lire le code et les éventuelles instructions `AGENTS.md`, puis implémente les modifications. Ne t’arrête pas à un plan.**
